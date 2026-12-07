@@ -1,0 +1,10 @@
+flet
+flet-charts
+pandas
+numpy
+matplotlib
+requests
+beautifulsoup4
+pymongo
+selenium
+ipykernel

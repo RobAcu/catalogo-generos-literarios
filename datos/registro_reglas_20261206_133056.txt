@@ -1,0 +1,32 @@
+REGISTRO DE REGLAS APLICADAS
+==============================
+0. Carga: 280 registros crudos, 16 columnas (archivo: libros_20261206_131145.csv)
+1a. Filas sin título o sin género: 0 eliminadas
+1b. Duplicados por URL: 6 eliminados
+1c. Duplicados por título+autor (normalizados): 0 eliminados
+1d. Registros tras eliminar duplicados: 274
+2a. Géneros normalizados: 8 variantes -> 8 categorías: ['Biografía', 'Ciencia Ficción', 'Crimen', 'Drama', 'Fantasía', 'Misterio', 'Romance', 'Terror']
+2b. Idiomas homologados: {'Inglés': 218, 'Español': 22, 'Francés': 15, 'Otro': 10, 'Chino': 4, 'Portugués': 2, 'Alemán': 1, 'Italiano': 1, 'Ruso': 1}
+3. Limpieza de sinopsis: unescape HTML, quitar etiquetas, corregir codificación, quitar markdown y colapsar espacios/saltos múltiples (sin tokenizar, lematizar ni vectorizar)
+4. Sinopsis vacías/cortas: 2 con < 25 caracteres o < 5 palabras -> 'Sin sinopsis disponible'
+5. Longitud de sinopsis: columnas longitud_caracteres y longitud_palabras sobre texto limpio (las marcadas 'sin_sinopsis' se excluyen de gráficas y cuartiles)
+6. Atípicos en sinopsis (IQR): Q1=287, Q3=919, IQR=632, límites=[-661, 1867] -> 0 cortas, 7 largas
+7. Conversión numérica: páginas, año (de fecha_publicacion), ediciones, quiero_leer, leidos, cantidad_temas, calificación y votos extraídos con regex
+8. Valores imposibles en paginas: 0 -> NaN
+8. Valores imposibles en anio_publicacion: 0 -> NaN
+8. Valores imposibles en calificacion: 0 -> NaN
+8. Valores imposibles en ediciones: 0 -> NaN
+8. Valores imposibles en quiero_leer: 0 -> NaN
+8. Valores imposibles en leidos: 0 -> NaN
+8. Valores imposibles en cantidad_temas: 0 -> NaN
+8. Valores imposibles en votos_calificacion: 0 -> NaN
+Calidad: 64 valores faltantes y 6 duplicados detectados (calidad_datos.csv)
+9. Imputación en paginas: 1 faltantes rellenados con la mediana del género
+9. Imputación en anio_publicacion: 0 faltantes rellenados con la mediana del género
+9. Imputación en ediciones: 58 faltantes rellenados con la mediana del género
+9. Imputación en quiero_leer: 0 faltantes rellenados con la mediana del género
+9. Imputación en leidos: 0 faltantes rellenados con la mediana del género
+9. Imputación en cantidad_temas: 0 faltantes rellenados con la mediana del género
+9. Imputación en calificacion: 1 faltantes rellenados con la mediana del género
+9. Imputación en votos_calificacion: 1 faltantes rellenados con la mediana del género
+Resultado: 274 registros limpios en C:\Users\rober\Desktop\proyecto_libros\datos\Libros_limpios_20261206_133056.csv

@@ -1,0 +1,16 @@
+# Entorno virtual (pesa mucho y cada quien crea el suyo con: pip install -r requirements.txt)
+venv/
+.venv/
+
+# Archivos temporales de Python y de Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Archivo de diagnóstico del scraping
+debug_pagina.html
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
