@@ -1,31 +1,3 @@
-r"""
-FASE 1 - Scraping y CSV crudo (Open Library)
-
-Flujo:
-  1) Para cada tema se consulta https://openlibrary.org/search.json (API JSON, como en el script base)
-     y se obtiene la lista de libros (key, título, autor, etc.).
-  2) Para cada libro se descarga su página HTML (https://openlibrary.org/works/OLxxxW) y se extraen
-     las variables pedidas: primero del JSON-LD (<script type="application/ld+json">) y,
-     si no existe, del HTML plano con expresiones regulares.
-  3) Todo se guarda en libros.csv (formato "crudo": texto sin limpiar).
-
-NOTA: las páginas de Open Library no traen JSON-LD; publican las mismas propiedades schema.org como
-microdatos (itemprop). Por eso leer_microdata() hace el papel del JSON-LD y tiene_json_ld sale False.
-Los temas están en <ol-chip href="/subjects/..."> dentro de div.subjects y la sinopsis en <ol-read-more>.
-
-REGLAS DE LAS EXPRESIONES REGULARES (se explican también en el documento del proyecto):
-  RE_EDICIONES  View all\s+[\d,]+\s+editions?   -> "View all 23 editions"  (\s+ = 1+ espacios; [\d,]+ = dígitos con comas)
-  RE_QUIERO     [\d,]+\s+Want to read           -> "1,358 Want to read"
-  RE_LEIDOS     [\d,]+\s+Have read              -> "73 Have read"
-  RE_PAGINAS    ([\d,]+)\s+pages?\b             -> "320 pages"  (s? admite singular/plural, \b fin de palabra)
-  RE_PAGINAS_2  Number of pages[:\s]+([\d,]+)   -> alternativa "Number of pages: 320"
-  RE_CALIF      (\d(?:\.\d+)?)\s*[\(·•\-]?\s*([\d,]+)\s*ratings?
-                                                -> "4.15 (28 ratings)" o "4.2 · 28 Ratings": grupo1=promedio, grupo2=votos
-  RE_ANIO       First published in\s+(\d{4})    -> "First published in 1937"
-  RE_TAGS       <[^>]+>                         -> quita etiquetas HTML de la sinopsis
-  RE_ESPACIOS   \s+                             -> colapsa espacios y saltos de línea múltiples
-Todas llevan re.IGNORECASE para no depender de mayúsculas/minúsculas.
-"""
 import csv
 import json
 import re
@@ -293,11 +265,7 @@ def descargar_con_navegador(url, driver, avisar):
 
 # ---------------- Proceso completo ----------------
 def scrapear(libros_por_tema=LIBROS_POR_TEMA, temas=TEMAS, ruta_csv=None, callback=None, usar_navegador=False):
-    """
-    Ejecuta todo el scraping y escribe un CSV NUEVO (datos/libros_<fecha_hora>.csv); nunca sobrescribe uno anterior.
-    callback(mensaje, progreso_0_a_1) permite mostrar avance en la GUI.
-    Devuelve (filas_guardadas, ruta_del_csv); la ruta es None si no se pudo guardar nada.
-    """
+   
     def avisar(msg, prog=None):
         print(msg)
         if callback:

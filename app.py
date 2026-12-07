@@ -1,11 +1,3 @@
-"""
-Aplicación Flet - Catálogo de Géneros Literarios
-Menú: Scraping | Limpieza | MongoDB | Boxplot | Histograma | Libros por género | Faltantes/Duplicados
-Ejecutar:  python app.py
-
-Cada ejecución guarda archivos NUEVOS (con fecha y hora) en la carpeta datos/. En cada etapa se puede elegir
-un archivo ya generado o crear uno nuevo. MongoDB: una sola base (proyecto_libros); se reemplaza 'catalogo' o se crea una colección nueva por archivo.
-"""
 import inspect
 import threading
 from pathlib import Path
@@ -32,8 +24,8 @@ def main(page: ft.Page):
     page.padding = 10
 
     contenido = ft.Container(expand=True, padding=15)
-    vistas = {}                                   # solo la vista de scraping se conserva (tiene un proceso en curso)
-    estado = {"crudo": None, "limpio": None, "indice": 0}   # archivos activos que se comparten entre pantallas
+    vistas = {}                                   
+    estado = {"crudo": None, "limpio": None, "indice": 0}   
 
     # ---------------- utilidades ----------------
     def aviso(texto, color="red"):
@@ -46,7 +38,7 @@ def main(page: ft.Page):
         if pd.isna(v):
             return ""
         if isinstance(v, float) and v.is_integer():
-            return str(int(v))                    # 531.0 -> 531
+            return str(int(v))                    
         return str(v)[:40]
 
     def tabla_df(df, max_filas=MAX_FILAS_MUESTRA):
@@ -251,8 +243,8 @@ def main(page: ft.Page):
                           ft.Row([host, puerto]), nueva, boton, estado_txt, resultado], scroll=ft.ScrollMode.AUTO, expand=True)
 
     # ---------------- 4-7. Gráficas ----------------
-    figuras = {}   # (titulo, archivo) -> (fecha_del_csv, figura). La figura se reutiliza y NO se cierra con plt.close:
-                   # el control MatplotlibChart la necesita viva al desmontarse (si no: 'remove_web_socket').
+    figuras = {}   
+                   
 
     def vista_grafica(texto, generar, usa_calidad=False):
         rutas = limpio_activo()
@@ -264,7 +256,7 @@ def main(page: ft.Page):
 
         def elegir(ruta):
             estado["limpio"] = ruta
-            mostrar(estado["indice"])                       # redibuja la gráfica con el archivo elegido
+            mostrar(estado["indice"])# redibuja la gráfica con el archivo elegido
 
         clave = (texto, str(ruta_datos))
         version = ruta_datos.stat().st_mtime
